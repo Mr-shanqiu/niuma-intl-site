@@ -72,9 +72,7 @@ function jsonLd(lang) {
     operatingSystem: "Windows 10, Windows 11, macOS",
     inLanguage: LANGS,
     offers: [
-      { "@type": "Offer", name: "Client 9.6 (one-time)", price: "0.80", priceCurrency: "USD", availability: "https://schema.org/InStock", url: `${urlFor(lang, "index")}#pricing`, seller: { "@type": "Organization", name: "Corporate Cattle Merit" } },
-      { "@type": "Offer", name: "Appearance (US$0.20 each; with the client or 4 at a time)", price: "0.20", priceCurrency: "USD", availability: "https://schema.org/InStock", url: `${urlFor(lang, "index")}#pricing`, seller: { "@type": "Organization", name: "Corporate Cattle Merit" } },
-      { "@type": "Offer", name: "Complete pack — client + all current and future appearances", price: "5.88", priceCurrency: "USD", availability: "https://schema.org/InStock", url: `${urlFor(lang, "index")}#pricing`, seller: { "@type": "Organization", name: "Corporate Cattle Merit" } },
+      { "@type": "Offer", name: "Corporate Cattle Merit", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock", url: `${urlFor(lang, "index")}#pricing` },
     ],
   };
   return `  <script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n  </script>`;
