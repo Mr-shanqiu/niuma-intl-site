@@ -79,7 +79,7 @@
   <main id="main" class="download-main shell">
     <section class="download-intro" aria-labelledby="download-title">
       <div>
-        <p class="download-kicker" data-i18n="download.choose">免費下載</p>
+        <p class="download-kicker" data-i18n="download.choose">在 X 關注 @Shanqiuwong 取得下載</p>
         <h1 id="download-title" data-i18n="download.h1">讓一點功德，安靜留在桌面。</h1>
       </div>
       <div class="download-intro-copy">
@@ -92,18 +92,18 @@
     </section>
 
     <section class="purchase-cta" aria-labelledby="purchase-cta-title">
-      <a class="button button-primary button-large" id="purchase-cta-title" href="#" data-purchase-link aria-disabled="true" aria-describedby="purchase-note" data-i18n="purchase.cta">免費下載</a>
+      <a class="button button-primary button-large" id="purchase-cta-title" href="https://x.com/Shanqiuwong" target="_blank" rel="noopener noreferrer" data-follow-link data-i18n="purchase.cta">在 X 關注 @Shanqiuwong 取得下載</a>
       <p class="purchase-note" id="purchase-note" data-i18n="purchase.note">完全免費，無需付款、帳號或啟用。</p>
     </section>
 
-    <section class="download-options" aria-label="免費下載" data-i18n-aria="download.choose">
+    <section class="download-options" aria-label="在 X 關注 @Shanqiuwong 取得下載" data-i18n-aria="download.choose">
       <article class="platform-card" data-platform="windows" data-recommended="false">
         <div class="platform-heading">
           <h2 data-i18n="download.windows">Windows</h2>
           <p class="platform-status" data-platform-status data-i18n="download.windowsReq">Windows 10/11 · EXE 安裝程式</p>
         </div>
         <p class="platform-requirement" data-i18n="download.windowsReq">Windows 10/11 · EXE 安裝程式</p>
-        <p class="platform-after" data-i18n="download.afterPurchase">免費下載，無需購買。</p>
+        <p class="platform-after" data-i18n="download.afterPurchase">下載入口在我們的 X 主頁：@Shanqiuwong。</p>
         <dl class="release-meta">
           <div>
             <dt data-i18n="download.version">版本</dt>
@@ -120,6 +120,7 @@
           <!-- TODO: Replace with the final signed Windows installer SHA-256. -->
           <p data-i18n="download.pendingHash">校驗碼將隨正式安裝程式一併公布。</p>
         </details>
+        <a class="button button-primary platform-download" data-follow-link href="https://x.com/Shanqiuwong" target="_blank" rel="noopener noreferrer" data-i18n="download.windowsButton">在 X 關注 @Shanqiuwong</a>
       </article>
 
       <article class="platform-card" data-platform="macos" data-recommended="false">
@@ -128,7 +129,7 @@
           <p class="platform-status" data-platform-status data-i18n="download.macosReq">Apple Silicon 與 Intel · DMG</p>
         </div>
         <p class="platform-requirement" data-i18n="download.macosReq">Apple Silicon 與 Intel · DMG</p>
-        <p class="platform-after" data-i18n="download.afterPurchase">免費下載，無需購買。</p>
+        <p class="platform-after" data-i18n="download.afterPurchase">下載入口在我們的 X 主頁：@Shanqiuwong。</p>
         <dl class="release-meta">
           <div>
             <dt data-i18n="download.version">版本</dt>
@@ -145,10 +146,21 @@
           <!-- TODO: Replace with the final signed macOS installer SHA-256. -->
           <p data-i18n="download.pendingHash">校驗碼將隨正式安裝程式一併公布。</p>
         </details>
+        <a class="button button-primary platform-download" data-follow-link href="https://x.com/Shanqiuwong" target="_blank" rel="noopener noreferrer" data-i18n="download.macosButton">在 X 關注 @Shanqiuwong</a>
       </article>
     </section>
 
-    <p class="release-note" id="release-note" data-i18n="download.pendingNote">簽名版 0.9.6 安裝包發布後，下載連結即開放。</p>
+    <section id="download-ready" class="download-ready" hidden>
+      <h2 data-i18n="download.readyTitle">下載已就緒</h2>
+      <p data-i18n="download.readyNote">感謝關注 @Shanqiuwong，請選擇平台：</p>
+      <p>
+        <a class="button button-primary" data-real-download="windows" href="#" aria-disabled="true" data-i18n="download.readyWindows">Windows 下載</a>
+        <a class="button button-primary" data-real-download="macos" href="#" aria-disabled="true" data-i18n="download.readyMacos">macOS 下載</a>
+      </p>
+      <p class="release-note" data-i18n="download.readyPending">下載檔將隨簽名版 0.9.6 發布。</p>
+    </section>
+
+    <p class="release-note" id="release-note" data-i18n="download.pendingNote">點擊下載會打開我們的 X 主頁，關注 @Shanqiuwong 取得下載。</p>
 
     <section class="download-help" aria-labelledby="download-help-title">
       <h2 id="download-help-title" data-i18n="download.helpTitle">需要協助？</h2>

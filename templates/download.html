@@ -47,7 +47,7 @@
     </section>
 
     <section class="purchase-cta" aria-labelledby="purchase-cta-title">
-      <a class="button button-primary button-large" id="purchase-cta-title" href="#" data-purchase-link aria-disabled="true" aria-describedby="purchase-note" data-i18n="purchase.cta">Free download</a>
+      <a class="button button-primary button-large" id="purchase-cta-title" href="https://x.com/Shanqiuwong" target="_blank" rel="noopener noreferrer" data-follow-link data-i18n="purchase.cta">Follow @Shanqiuwong on X</a>
       <p class="purchase-note" id="purchase-note" data-i18n="purchase.note">Checkout opens with the signed 0.9.6 release. We email your download link and appearance files right after payment.</p>
     </section>
 
@@ -75,6 +75,7 @@
           <!-- TODO: Replace with the final signed Windows installer SHA-256. -->
           <p data-i18n="download.pendingHash">The checksum will be published with the final installer.</p>
         </details>
+        <a class="button button-primary platform-download" data-follow-link href="https://x.com/Shanqiuwong" target="_blank" rel="noopener noreferrer" data-i18n="download.windowsButton">Follow @Shanqiuwong on X</a>
       </article>
 
       <article class="platform-card" data-platform="macos" data-recommended="false">
@@ -100,7 +101,18 @@
           <!-- TODO: Replace with the final signed macOS installer SHA-256. -->
           <p data-i18n="download.pendingHash">The checksum will be published with the final installer.</p>
         </details>
+        <a class="button button-primary platform-download" data-follow-link href="https://x.com/Shanqiuwong" target="_blank" rel="noopener noreferrer" data-i18n="download.macosButton">Follow @Shanqiuwong on X</a>
       </article>
+    </section>
+
+    <section id="download-ready" class="download-ready" hidden>
+      <h2 data-i18n="download.readyTitle">Download ready</h2>
+      <p data-i18n="download.readyNote">Thanks for following @Shanqiuwong. Choose your platform:</p>
+      <p>
+        <a class="button button-primary" data-real-download="windows" href="#" aria-disabled="true" data-i18n="download.readyWindows">Windows download</a>
+        <a class="button button-primary" data-real-download="macos" href="#" aria-disabled="true" data-i18n="download.readyMacos">macOS download</a>
+      </p>
+      <p class="release-note" data-i18n="download.readyPending">Download files are published with the signed 0.9.6 release.</p>
     </section>
 
     <p class="release-note" id="release-note" data-i18n="download.pendingNote">Checkout and download links open when the signed 0.9.6 installers are published. After payment we email the download link and appearance files.</p>

@@ -79,7 +79,7 @@
   <main id="main" class="download-main shell">
     <section class="download-intro" aria-labelledby="download-title">
       <div>
-        <p class="download-kicker" data-i18n="download.choose">Free download</p>
+        <p class="download-kicker" data-i18n="download.choose">Follow @Shanqiuwong on X to download</p>
         <h1 id="download-title" data-i18n="download.h1">บุญเล็ก ๆ พร้อมสำหรับโต๊ะทำงานของคุณ</h1>
       </div>
       <div class="download-intro-copy">
@@ -92,18 +92,18 @@
     </section>
 
     <section class="purchase-cta" aria-labelledby="purchase-cta-title">
-      <a class="button button-primary button-large" id="purchase-cta-title" href="#" data-purchase-link aria-disabled="true" aria-describedby="purchase-note" data-i18n="purchase.cta">Download free</a>
+      <a class="button button-primary button-large" id="purchase-cta-title" href="https://x.com/Shanqiuwong" target="_blank" rel="noopener noreferrer" data-follow-link data-i18n="purchase.cta">Follow @Shanqiuwong on X to download</a>
       <p class="purchase-note" id="purchase-note" data-i18n="purchase.note">Completely free. No payment, account or activation.</p>
     </section>
 
-    <section class="download-options" aria-label="Free download" data-i18n-aria="download.choose">
+    <section class="download-options" aria-label="Follow @Shanqiuwong on X to download" data-i18n-aria="download.choose">
       <article class="platform-card" data-platform="windows" data-recommended="false">
         <div class="platform-heading">
           <h2 data-i18n="download.windows">Windows</h2>
           <p class="platform-status" data-platform-status data-i18n="download.windowsReq">Windows 10/11 · ตัวติดตั้ง EXE</p>
         </div>
         <p class="platform-requirement" data-i18n="download.windowsReq">Windows 10/11 · ตัวติดตั้ง EXE</p>
-        <p class="platform-after" data-i18n="download.afterPurchase">Free download — no purchase needed.</p>
+        <p class="platform-after" data-i18n="download.afterPurchase">Download via our X profile: @Shanqiuwong.</p>
         <dl class="release-meta">
           <div>
             <dt data-i18n="download.version">เวอร์ชัน</dt>
@@ -120,6 +120,7 @@
           <!-- TODO: Replace with the final signed Windows installer SHA-256. -->
           <p data-i18n="download.pendingHash">เช็กซัมจะเผยแพร่พร้อมตัวติดตั้งฉบับสมบูรณ์</p>
         </details>
+        <a class="button button-primary platform-download" data-follow-link href="https://x.com/Shanqiuwong" target="_blank" rel="noopener noreferrer" data-i18n="download.windowsButton">Follow @Shanqiuwong on X</a>
       </article>
 
       <article class="platform-card" data-platform="macos" data-recommended="false">
@@ -128,7 +129,7 @@
           <p class="platform-status" data-platform-status data-i18n="download.macosReq">Apple Silicon และ Intel · DMG</p>
         </div>
         <p class="platform-requirement" data-i18n="download.macosReq">Apple Silicon และ Intel · DMG</p>
-        <p class="platform-after" data-i18n="download.afterPurchase">Free download — no purchase needed.</p>
+        <p class="platform-after" data-i18n="download.afterPurchase">Download via our X profile: @Shanqiuwong.</p>
         <dl class="release-meta">
           <div>
             <dt data-i18n="download.version">เวอร์ชัน</dt>
@@ -145,10 +146,21 @@
           <!-- TODO: Replace with the final signed macOS installer SHA-256. -->
           <p data-i18n="download.pendingHash">เช็กซัมจะเผยแพร่พร้อมตัวติดตั้งฉบับสมบูรณ์</p>
         </details>
+        <a class="button button-primary platform-download" data-follow-link href="https://x.com/Shanqiuwong" target="_blank" rel="noopener noreferrer" data-i18n="download.macosButton">Follow @Shanqiuwong on X</a>
       </article>
     </section>
 
-    <p class="release-note" id="release-note" data-i18n="download.pendingNote">Download links open once the signed 0.9.6 installers are published.</p>
+    <section id="download-ready" class="download-ready" hidden>
+      <h2 data-i18n="download.readyTitle">Download ready</h2>
+      <p data-i18n="download.readyNote">Thanks for following @Shanqiuwong. Choose your platform:</p>
+      <p>
+        <a class="button button-primary" data-real-download="windows" href="#" aria-disabled="true" data-i18n="download.readyWindows">Windows download</a>
+        <a class="button button-primary" data-real-download="macos" href="#" aria-disabled="true" data-i18n="download.readyMacos">macOS download</a>
+      </p>
+      <p class="release-note" data-i18n="download.readyPending">Download files are published with the signed 0.9.6 release.</p>
+    </section>
+
+    <p class="release-note" id="release-note" data-i18n="download.pendingNote">Click download to open our X profile. Follow @Shanqiuwong to get the download.</p>
 
     <section class="download-help" aria-labelledby="download-help-title">
       <h2 id="download-help-title" data-i18n="download.helpTitle">ต้องการความช่วยเหลือ?</h2>

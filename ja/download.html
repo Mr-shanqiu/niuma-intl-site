@@ -79,7 +79,7 @@
   <main id="main" class="download-main shell">
     <section class="download-intro" aria-labelledby="download-title">
       <div>
-        <p class="download-kicker" data-i18n="download.choose">無料ダウンロード</p>
+        <p class="download-kicker" data-i18n="download.choose">X で @Shanqiuwong をフォローしてダウンロード</p>
         <h1 id="download-title" data-i18n="download.h1">静かな功徳を、あなたのデスクに。</h1>
       </div>
       <div class="download-intro-copy">
@@ -92,18 +92,18 @@
     </section>
 
     <section class="purchase-cta" aria-labelledby="purchase-cta-title">
-      <a class="button button-primary button-large" id="purchase-cta-title" href="#" data-purchase-link aria-disabled="true" aria-describedby="purchase-note" data-i18n="purchase.cta">無料ダウンロード</a>
+      <a class="button button-primary button-large" id="purchase-cta-title" href="https://x.com/Shanqiuwong" target="_blank" rel="noopener noreferrer" data-follow-link data-i18n="purchase.cta">X で @Shanqiuwong をフォローしてダウンロード</a>
       <p class="purchase-note" id="purchase-note" data-i18n="purchase.note">完全無料。支払い・アカウント・アクティベーションは不要です。</p>
     </section>
 
-    <section class="download-options" aria-label="無料ダウンロード" data-i18n-aria="download.choose">
+    <section class="download-options" aria-label="X で @Shanqiuwong をフォローしてダウンロード" data-i18n-aria="download.choose">
       <article class="platform-card" data-platform="windows" data-recommended="false">
         <div class="platform-heading">
           <h2 data-i18n="download.windows">Windows</h2>
           <p class="platform-status" data-platform-status data-i18n="download.windowsReq">Windows 10/11 · EXEインストーラー</p>
         </div>
         <p class="platform-requirement" data-i18n="download.windowsReq">Windows 10/11 · EXEインストーラー</p>
-        <p class="platform-after" data-i18n="download.afterPurchase">無料ダウンロード。購入は不要です。</p>
+        <p class="platform-after" data-i18n="download.afterPurchase">ダウンロードは X プロフィール（@Shanqiuwong）から。</p>
         <dl class="release-meta">
           <div>
             <dt data-i18n="download.version">バージョン</dt>
@@ -120,6 +120,7 @@
           <!-- TODO: Replace with the final signed Windows installer SHA-256. -->
           <p data-i18n="download.pendingHash">チェックサムは正式なインストーラーとともに公開します。</p>
         </details>
+        <a class="button button-primary platform-download" data-follow-link href="https://x.com/Shanqiuwong" target="_blank" rel="noopener noreferrer" data-i18n="download.windowsButton">X で @Shanqiuwong をフォロー</a>
       </article>
 
       <article class="platform-card" data-platform="macos" data-recommended="false">
@@ -128,7 +129,7 @@
           <p class="platform-status" data-platform-status data-i18n="download.macosReq">Apple Silicon / Intel · DMG</p>
         </div>
         <p class="platform-requirement" data-i18n="download.macosReq">Apple Silicon / Intel · DMG</p>
-        <p class="platform-after" data-i18n="download.afterPurchase">無料ダウンロード。購入は不要です。</p>
+        <p class="platform-after" data-i18n="download.afterPurchase">ダウンロードは X プロフィール（@Shanqiuwong）から。</p>
         <dl class="release-meta">
           <div>
             <dt data-i18n="download.version">バージョン</dt>
@@ -145,10 +146,21 @@
           <!-- TODO: Replace with the final signed macOS installer SHA-256. -->
           <p data-i18n="download.pendingHash">チェックサムは正式なインストーラーとともに公開します。</p>
         </details>
+        <a class="button button-primary platform-download" data-follow-link href="https://x.com/Shanqiuwong" target="_blank" rel="noopener noreferrer" data-i18n="download.macosButton">X で @Shanqiuwong をフォロー</a>
       </article>
     </section>
 
-    <p class="release-note" id="release-note" data-i18n="download.pendingNote">署名済み 0.9.6 インストーラーの公開後にダウンロードリンクが開きます。</p>
+    <section id="download-ready" class="download-ready" hidden>
+      <h2 data-i18n="download.readyTitle">ダウンロードの準備ができました</h2>
+      <p data-i18n="download.readyNote">@Shanqiuwong をフォローいただきありがとうございます。プラットフォームを選んでください：</p>
+      <p>
+        <a class="button button-primary" data-real-download="windows" href="#" aria-disabled="true" data-i18n="download.readyWindows">Windows 版</a>
+        <a class="button button-primary" data-real-download="macos" href="#" aria-disabled="true" data-i18n="download.readyMacos">macOS 版</a>
+      </p>
+      <p class="release-note" data-i18n="download.readyPending">ダウンロードファイルは署名済み 0.9.6 の公開に合わせて提供されます。</p>
+    </section>
+
+    <p class="release-note" id="release-note" data-i18n="download.pendingNote">ダウンロードを押すと X プロフィールが開きます。@Shanqiuwong をフォローして入手してください。</p>
 
     <section class="download-help" aria-labelledby="download-help-title">
       <h2 id="download-help-title" data-i18n="download.helpTitle">お困りですか？</h2>
