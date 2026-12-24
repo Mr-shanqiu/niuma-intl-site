@@ -3,7 +3,7 @@
   var FOLLOW_URL = "https://x.com/Shanqiuwong";
   var STORAGE_KEY = "ccm_follow_clicked";
   var DOWNLOADS = {
-    windows: "https://merit.zqscreen.cn/downloads/niuma-merit-0.9.6-windows.exe",
+    windows: "https://merit.zqscreen.cn/downloads/niuma-merit-windows-0.9.6-signed-d8c789268503.exe",
     macos: "https://merit.zqscreen.cn/downloads/niuma-merit-0.9.6-macos-9067.dmg"
   };
 

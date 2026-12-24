@@ -87,8 +87,8 @@ function pageScripts(page) {
   }
   if (page === "download") {
     return [
-      '  <script src="../dict.js?v=9067"></script>',
-      '  <script src="../download.js?v=9067"></script>',
+      '  <script src="../dict.js?v=9067w24"></script>',
+      '  <script src="../download.js?v=9067w24"></script>',
     ].join("\n");
   }
   return '  <script src="../dict.js"></script>';
