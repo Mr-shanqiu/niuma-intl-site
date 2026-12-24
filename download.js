@@ -2,10 +2,9 @@
 (function () {
   var FOLLOW_URL = "https://x.com/Shanqiuwong";
   var STORAGE_KEY = "ccm_follow_clicked";
-  /* Real installer URLs are filled in when the signed 0.9.6 release is published. */
   var DOWNLOADS = {
     windows: "https://merit.zqscreen.cn/downloads/niuma-merit-0.9.6-windows.exe",
-    macos: "https://merit.zqscreen.cn/downloads/niuma-merit-0.9.6-macos.zip"
+    macos: "https://merit.zqscreen.cn/downloads/niuma-merit-0.9.6-macos-9067.dmg"
   };
 
   function lang() { return document.documentElement.lang || "en"; }
