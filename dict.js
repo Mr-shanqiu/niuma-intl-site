@@ -235,7 +235,7 @@ window.CCM_I18N = {
     "ft6.t": "How close is your next level?",
     "ft6.d": "Your lifetime merit carries across characters. Reach 5,000 to move up one level. Right-click to see all six levels and how far you’ve got to go.",
     "shot.level": "Levels · How close is your next level?",
-    "download.installWindows": "Run the EXE and select Install. The app opens when setup finishes.",
+    "download.installWindows": "Double-click the EXE, choose whether to start at login, then select “Install and start”.",
     "download.installMac": "Open the DMG and double-click the woodfish. Follow the prompts to enable Input Monitoring."
   },
   "zh-Hant": {
@@ -474,7 +474,7 @@ window.CCM_I18N = {
     "ft6.t": "離下一級還差幾下？",
     "ft6.d": "換形象也能保留累積功德。滿 5,000 就能升一級，按右鍵查看六個等級與下一級的目標。",
     "shot.level": "修行等級 · 離下一級還差幾下？",
-    "download.installWindows": "執行 EXE 並選擇安裝。完成後，程式會自動開啟。",
+    "download.installWindows": "按兩下 EXE，選擇是否在登入時自動啟動，再按「安裝並啟動」。",
     "download.installMac": "打開 DMG，按兩下木魚，依提示開啟「輸入監控」。"
   },
   "ja": {
@@ -713,7 +713,7 @@ window.CCM_I18N = {
     "ft6.t": "次のレベルまであと何回？",
     "ft6.d": "見た目を変えても功徳は引き継がれます。最初の昇格は5,000。右クリックで全6段階と次の目標を確認できます。",
     "shot.level": "修行レベル · 次のレベルまであと何回？",
-    "download.installWindows": "EXE を開いてインストールを選びます。完了するとアプリが自動で起動します。",
+    "download.installWindows": "EXE をダブルクリックし、ログイン時に自動起動するかを選んで「インストールして起動」を押します。",
     "download.installMac": "DMG を開き、木魚をダブルクリック。案内に従って「入力監視」を有効にします。"
   },
   "ko": {
@@ -952,7 +952,7 @@ window.CCM_I18N = {
     "ft6.t": "다음 단계까지 얼마나 남았을까요?",
     "ft6.d": "모습을 바꿔도 공덕은 유지돼요. 5,000을 모으면 처음으로 승급해요. 우클릭하면 여섯 단계와 다음 목표를 볼 수 있어요.",
     "shot.level": "수행 단계 · 다음 단계까지 얼마나 남았을까요?",
-    "download.installWindows": "EXE 파일을 실행하고 설치를 선택하세요. 설치가 끝나면 앱이 자동으로 열려요.",
+    "download.installWindows": "EXE 파일을 두 번 클릭하고 로그인 시 자동 시작 여부를 정한 다음 ‘설치 및 시작’을 선택하세요.",
     "download.installMac": "DMG를 열고 목어를 두 번 클릭하세요. 안내에 따라 입력 모니터링을 켜세요."
   },
   "th": {
@@ -1191,7 +1191,7 @@ window.CCM_I18N = {
     "ft6.t": "อีกเท่าไรจะได้เลื่อนระดับ",
     "ft6.d": "เปลี่ยนรูปลักษณ์ได้โดยไม่เสียบุญสะสม ครบ 5,000 จะเลื่อนระดับครั้งแรก คลิกขวาเพื่อดูทั้ง 6 ระดับและเป้าหมายถัดไป",
     "shot.level": "ระดับบุญ · อีกเท่าไรจะได้เลื่อนระดับ",
-    "download.installWindows": "เปิดไฟล์ EXE แล้วเลือกติดตั้ง แอปจะเปิดเองเมื่อติดตั้งเสร็จ",
+    "download.installWindows": "ดับเบิลคลิกไฟล์ EXE เลือกว่าจะเปิดแอปอัตโนมัติเมื่อเข้าสู่ระบบหรือไม่ แล้วกด “ติดตั้งและเปิด”",
     "download.installMac": "เปิด DMG ดับเบิลคลิกที่ปลาไม้ แล้วทำตามคำแนะนำเพื่อเปิดการตรวจสอบการป้อนข้อมูล"
   },
   "fr": {
@@ -1430,7 +1430,7 @@ window.CCM_I18N = {
     "ft6.t": "À quand le prochain niveau ?",
     "ft6.d": "Vos points restent acquis quand vous changez de personnage. Le premier palier est à 5 000. Un clic droit affiche les six niveaux et le chemin restant.",
     "shot.level": "Niveaux · À quand le prochain niveau ?",
-    "download.installWindows": "Lancez le fichier EXE et choisissez Installer. L’application s’ouvre à la fin de l’installation.",
+    "download.installWindows": "Double-cliquez sur le fichier EXE, choisissez si l’application doit démarrer à la connexion, puis cliquez sur « Installer et lancer ».",
     "download.installMac": "Ouvrez le DMG et double-cliquez sur le poisson en bois. Suivez les instructions pour activer la surveillance de l’entrée."
   },
   "es": {
@@ -1669,7 +1669,7 @@ window.CCM_I18N = {
     "ft6.t": "¿Cuánto falta para subir de nivel?",
     "ft6.d": "Si cambias de personaje conservas el mérito acumulado. Subes por primera vez al llegar a 5000. Haz clic derecho para ver los seis niveles y tu próximo objetivo.",
     "shot.level": "Niveles · ¿Cuánto falta para subir de nivel?",
-    "download.installWindows": "Ejecuta el archivo EXE y selecciona Instalar. La aplicación se abre al terminar.",
+    "download.installWindows": "Haz doble clic en el EXE, elige si quieres que la aplicación se abra al iniciar sesión y pulsa «Instalar e iniciar».",
     "download.installMac": "Abre el DMG y haz doble clic en el pez de madera. Sigue las instrucciones para activar la monitorización de entrada."
   },
   "de": {
@@ -1908,7 +1908,7 @@ window.CCM_I18N = {
     "ft6.t": "Wie weit ist es bis zur nächsten Stufe?",
     "ft6.d": "Wenn du die Figur wechselst, bleiben deine Punkte erhalten. Mit 5.000 Punkten steigst du zum ersten Mal auf. Ein Rechtsklick zeigt alle sechs Stufen und dein nächstes Ziel.",
     "shot.level": "Stufen · Wie weit ist es bis zur nächsten Stufe?",
-    "download.installWindows": "Öffne die EXE und wähle Installieren. Die App startet nach der Installation automatisch.",
+    "download.installWindows": "Doppelklicke auf die EXE, wähle aus, ob die App bei der Anmeldung starten soll, und klicke auf „Installieren und starten“.",
     "download.installMac": "Öffne die DMG und doppelklicke auf den Holzfisch. Folge der Anleitung, um die Eingabeüberwachung zu aktivieren."
   }
 };
