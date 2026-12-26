@@ -39,9 +39,9 @@
   <meta name="twitter:title" content="Corporate Cattle Merit — un compañero de escritorio discreto">
   <meta name="twitter:description" content="El pez de madera se mueve al teclear, hacer clic o desplazarte por una página. Mira cuánto llevas ganado según tu sueldo diario y cuánto falta para salir. 0.9.6 · Windows 10/11 y macOS · Aplicación en 9 idiomas">
   <meta name="twitter:image" content="https://merit.zqscreen.cn/og-image.png">
-  <link rel="stylesheet" href="../style.css?v=intro096">
+  <link rel="stylesheet" href="../style.css?v=wood096full">
+  <script src="../motion.js?v=wood096full" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="../motion.js?v=intro096" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -130,12 +130,17 @@
           </div>
         </div>
 
-        <div class="hero-card anim">
-          <p class="hero-card-caption" data-i18n="visual.caption">Un pequeño ritual para la jornada laboral.</p>
-          <p class="merit-number" id="meritNum" aria-live="polite" aria-atomic="true">0</p>
+        <div class="hero-card">
+          <p class="hero-card-caption" data-i18n="tab.1">Contador</p>
+          <p class="merit-number" id="meritNum" aria-live="polite" aria-atomic="true">128</p>
           <button type="button" class="fish-wrap" id="fishWrap" aria-label="Toca el pez de madera para probarlo" data-i18n-aria="visual.poke">
             <img src="../assets/woodfish.svg" alt="Un pez de madera renderizado sobre una tarjeta blanca suave" data-i18n-alt="visual.alt" width="480" height="340">
           </button>
+          <div class="widget-live">
+            <div class="widget-pay"><span data-i18n="demo.earned">Ganado hoy</span> <b data-pay>120,000 €</b></div>
+            <div class="widget-clock"><span data-until data-i18n="demo.left">Falta</span><span data-over hidden data-i18n="demo.extra">Tiempo extra</span> <b data-remaining>03:00:00</b></div>
+            <small><span data-i18n="demo.rate">Sueldo diario de ejemplo</span> <span data-daily>180 €</span></small>
+          </div>
           <button class="poke" id="meritPoke" type="button" data-i18n="visual.poke">Toca el pez de madera para probarlo</button>
         </div>
       </section>
@@ -186,13 +191,13 @@
 
           <article class="feature-panel" id="fpanel-2" role="tabpanel" aria-labelledby="ftab-2" tabindex="0">
             <div class="feature-frame shift-frame">
-              <div class="shift-demo" data-shift-demo>
-                <div class="shift-rate"><span data-i18n="demo.rate">Sueldo diario de ejemplo</span> <b data-rate>¥360</b> · 09:00–18:00</div>
+              <div class="shift-demo" data-shift-demo data-currency="EUR" data-wage="180" data-digits="3">
+                <div class="shift-rate"><span data-i18n="demo.rate">Sueldo diario de ejemplo</span> <b data-rate>180 €</b> · 09:00–18:00</div>
                 <div class="shift-summary">
                   <img src="../assets/appearance/lucky-cat.png" width="180" height="170" alt="" loading="lazy">
                   <div>
                     <span data-i18n="demo.earned">Ganado hoy</span>
-                    <strong data-earned>¥240.0000</strong>
+                    <strong data-earned>120,000 €</strong>
                     <div class="shift-duration"><span data-left data-i18n="demo.left">Falta</span><span hidden data-extra data-i18n="demo.extra">Tiempo extra</span><b data-time>03:00:00</b></div>
                   </div>
                 </div>

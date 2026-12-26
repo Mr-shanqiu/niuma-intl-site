@@ -39,9 +39,9 @@
   <meta name="twitter:title" content="Corporate Cattle Merit — 조용한 책상 친구">
   <meta name="twitter:description" content="키를 누르거나 클릭하고 스크롤하면 목어가 움직여요. 오늘 번 금액의 추정치와 퇴근까지 남은 시간을 한눈에 보세요. 0.9.6 · Windows 10/11 및 macOS · 앱 언어 9개">
   <meta name="twitter:image" content="https://merit.zqscreen.cn/og-image.png">
-  <link rel="stylesheet" href="../style.css?v=intro096">
+  <link rel="stylesheet" href="../style.css?v=wood096full">
+  <script src="../motion.js?v=wood096full" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="../motion.js?v=intro096" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -130,12 +130,17 @@
           </div>
         </div>
 
-        <div class="hero-card anim">
-          <p class="hero-card-caption" data-i18n="visual.caption">일하는 하루를 위한 작은 의식.</p>
-          <p class="merit-number" id="meritNum" aria-live="polite" aria-atomic="true">0</p>
+        <div class="hero-card">
+          <p class="hero-card-caption" data-i18n="tab.1">공덕</p>
+          <p class="merit-number" id="meritNum" aria-live="polite" aria-atomic="true">128</p>
           <button type="button" class="fish-wrap" id="fishWrap" aria-label="목어를 눌러 사용해 보세요" data-i18n-aria="visual.poke">
             <img src="../assets/woodfish.svg" alt="부드러운 흰색 카드 위의 사실적인 나무 목어" data-i18n-alt="visual.alt" width="480" height="340">
           </button>
+          <div class="widget-live">
+            <div class="widget-pay"><span data-i18n="demo.earned">오늘 번 금액</span> <b data-pay>₩72,000.00</b></div>
+            <div class="widget-clock"><span data-until data-i18n="demo.left">퇴근까지</span><span data-over hidden data-i18n="demo.extra">초과 근무</span> <b data-remaining>03:00:00</b></div>
+            <small><span data-i18n="demo.rate">일급 예시</span> <span data-daily>₩108,000</span></small>
+          </div>
           <button class="poke" id="meritPoke" type="button" data-i18n="visual.poke">목어를 눌러 사용해 보세요</button>
         </div>
       </section>
@@ -186,13 +191,13 @@
 
           <article class="feature-panel" id="fpanel-2" role="tabpanel" aria-labelledby="ftab-2" tabindex="0">
             <div class="feature-frame shift-frame">
-              <div class="shift-demo" data-shift-demo>
-                <div class="shift-rate"><span data-i18n="demo.rate">일급 예시</span> <b data-rate>¥360</b> · 09:00–18:00</div>
+              <div class="shift-demo" data-shift-demo data-currency="KRW" data-wage="108000" data-digits="2">
+                <div class="shift-rate"><span data-i18n="demo.rate">일급 예시</span> <b data-rate>₩108,000</b> · 09:00–18:00</div>
                 <div class="shift-summary">
                   <img src="../assets/appearance/lucky-cat.png" width="180" height="170" alt="" loading="lazy">
                   <div>
                     <span data-i18n="demo.earned">오늘 번 금액</span>
-                    <strong data-earned>¥240.0000</strong>
+                    <strong data-earned>₩72,000.00</strong>
                     <div class="shift-duration"><span data-left data-i18n="demo.left">퇴근까지</span><span hidden data-extra data-i18n="demo.extra">초과 근무</span><b data-time>03:00:00</b></div>
                   </div>
                 </div>

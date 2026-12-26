@@ -67,7 +67,7 @@
   function initHeroMotion() {
     var number = document.getElementById("meritNum");
     var poke = document.getElementById("meritPoke");
-    var current = 0;
+    var current = Number(number?.textContent) || 0;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function increment() {
@@ -110,17 +110,15 @@
   });
 })();
 
-// A fixed sample shift. No clock, personal data or persistent settings.
+// Both previews use the same example shift. No personal data or saved settings.
 (() => {
   const demo = document.querySelector('[data-shift-demo]');
   if (!demo) return;
   const slider = demo.querySelector('input');
   const language = document.documentElement.lang;
-  const [currency, wage, digits] = ({
-    'zh-CN': ['CNY', 360, 4], 'zh-Hant': ['TWD', 1800, 3],
-    ja: ['JPY', 13500, 2], ko: ['KRW', 108000, 2], th: ['THB', 900, 3],
-    en: ['USD', 180, 3], fr: ['EUR', 180, 3], de: ['EUR', 180, 3], es: ['EUR', 180, 3]
-  })[language] || ['USD', 180, 3];
+  const currency = demo.dataset.currency;
+  const wage = Number(demo.dataset.wage);
+  const digits = Number(demo.dataset.digits);
   const money = new Intl.NumberFormat(language, {
     style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits
   });
@@ -130,6 +128,42 @@
   demo.querySelector('[data-rate]').textContent = new Intl.NumberFormat(language, {
     style: 'currency', currency, maximumFractionDigits: 0
   }).format(wage);
+  // The first card starts at 15:00 in the sample shift. Use elapsed time,
+  // not a visitor's system clock or the number of callbacks the browser runs.
+  const live = document.querySelector('.widget-live');
+  if (live) {
+    const start = performance.now();
+    const pay = live.querySelector('[data-pay]');
+    const clock = live.querySelector('[data-remaining]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const panel = live.closest('[data-feature-panel]');
+    let visible = false;
+    let timer;
+    function tick() {
+      clearTimeout(timer);
+      if (!visible || document.hidden || panel?.getAttribute('aria-hidden') === 'true') return;
+      const elapsed = 6 * 3600 + (performance.now() - start) / 1000;
+      const fraction = Math.min(1, elapsed / (day * 60));
+      const seconds = Math.abs(day * 60 - Math.floor(elapsed));
+      const duration = time(Math.floor(seconds / 60)) + ':' + String(seconds % 60).padStart(2, '0');
+      const amount = money.format(wage * fraction);
+      if (pay.textContent !== amount) pay.textContent = amount;
+      if (clock.textContent !== duration) {
+        clock.textContent = duration;
+        live.style.setProperty('--worked', (fraction * 100) + '%');
+        live.querySelector('[data-until]').hidden = elapsed > day * 60;
+        live.querySelector('[data-over]').hidden = elapsed <= day * 60;
+      }
+      timer = setTimeout(tick, reduced.matches || fraction === 1 ? 1000 : 100);
+    }
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; tick(); }).observe(live);
+    if (panel) new MutationObserver(tick).observe(panel, { attributes: true, attributeFilter: ['aria-hidden'] });
+    document.addEventListener('visibilitychange', tick);
+    addEventListener('pagehide', () => clearTimeout(timer));
+    addEventListener('pageshow', tick);
+    live.querySelector('[data-daily]').textContent = demo.querySelector('[data-rate]').textContent;
+    pay.textContent = money.format(wage * 2 / 3);
+  }
   function update() {
     const elapsed = slider.valueAsNumber;
     const clock = time(day + elapsed);

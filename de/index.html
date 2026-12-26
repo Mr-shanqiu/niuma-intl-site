@@ -39,9 +39,9 @@
   <meta name="twitter:title" content="Corporate Cattle Merit — ein leiser Begleiter für den Schreibtisch">
   <meta name="twitter:description" content="Der Holzfisch bewegt sich beim Tippen, Klicken und Scrollen. Du siehst auf einen Blick, wie viel du heute ungefähr verdient hast und wie lange es noch bis zum Feierabend ist. 0.9.6 · Windows 10/11 und macOS · App in 9 Sprachen">
   <meta name="twitter:image" content="https://merit.zqscreen.cn/og-image.png">
-  <link rel="stylesheet" href="../style.css?v=intro096">
+  <link rel="stylesheet" href="../style.css?v=wood096full">
+  <script src="../motion.js?v=wood096full" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="../motion.js?v=intro096" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -130,12 +130,17 @@
           </div>
         </div>
 
-        <div class="hero-card anim">
-          <p class="hero-card-caption" data-i18n="visual.caption">Ein kleines Ritual für den Arbeitstag.</p>
-          <p class="merit-number" id="meritNum" aria-live="polite" aria-atomic="true">0</p>
+        <div class="hero-card">
+          <p class="hero-card-caption" data-i18n="tab.1">Zähler</p>
+          <p class="merit-number" id="meritNum" aria-live="polite" aria-atomic="true">128</p>
           <button type="button" class="fish-wrap" id="fishWrap" aria-label="Tippe den Holzfisch an, um es auszuprobieren" data-i18n-aria="visual.poke">
             <img src="../assets/woodfish.svg" alt="Ein gerenderter Holzfisch auf einer weichen weißen Karte" data-i18n-alt="visual.alt" width="480" height="340">
           </button>
+          <div class="widget-live">
+            <div class="widget-pay"><span data-i18n="demo.earned">Heute verdient</span> <b data-pay>120,000 €</b></div>
+            <div class="widget-clock"><span data-until data-i18n="demo.left">Noch</span><span data-over hidden data-i18n="demo.extra">Überstunden</span> <b data-remaining>03:00:00</b></div>
+            <small><span data-i18n="demo.rate">Beispiel für den Tageslohn</span> <span data-daily>180 €</span></small>
+          </div>
           <button class="poke" id="meritPoke" type="button" data-i18n="visual.poke">Tippe den Holzfisch an, um es auszuprobieren</button>
         </div>
       </section>
@@ -186,13 +191,13 @@
 
           <article class="feature-panel" id="fpanel-2" role="tabpanel" aria-labelledby="ftab-2" tabindex="0">
             <div class="feature-frame shift-frame">
-              <div class="shift-demo" data-shift-demo>
-                <div class="shift-rate"><span data-i18n="demo.rate">Beispiel für den Tageslohn</span> <b data-rate>¥360</b> · 09:00–18:00</div>
+              <div class="shift-demo" data-shift-demo data-currency="EUR" data-wage="180" data-digits="3">
+                <div class="shift-rate"><span data-i18n="demo.rate">Beispiel für den Tageslohn</span> <b data-rate>180 €</b> · 09:00–18:00</div>
                 <div class="shift-summary">
                   <img src="../assets/appearance/lucky-cat.png" width="180" height="170" alt="" loading="lazy">
                   <div>
                     <span data-i18n="demo.earned">Heute verdient</span>
-                    <strong data-earned>¥240.0000</strong>
+                    <strong data-earned>120,000 €</strong>
                     <div class="shift-duration"><span data-left data-i18n="demo.left">Noch</span><span hidden data-extra data-i18n="demo.extra">Überstunden</span><b data-time>03:00:00</b></div>
                   </div>
                 </div>

@@ -39,9 +39,9 @@
   <meta name="twitter:title" content="サイバー社畜功徳 — 仕事中の静かな相棒">
   <meta name="twitter:description" content="キーを打つたび、クリックやスクロールをするたびに木魚が動きます。今日の稼ぎの目安も、退勤までの時間もひと目でわかります。 0.9.6 · Windows 10/11・macOS · アプリは9言語に対応">
   <meta name="twitter:image" content="https://merit.zqscreen.cn/og-image.png">
-  <link rel="stylesheet" href="../style.css?v=intro096">
+  <link rel="stylesheet" href="../style.css?v=wood096full">
+  <script src="../motion.js?v=wood096full" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="../motion.js?v=intro096" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -130,12 +130,17 @@
           </div>
         </div>
 
-        <div class="hero-card anim">
-          <p class="hero-card-caption" data-i18n="visual.caption">働く日々に、小さな習慣を。</p>
-          <p class="merit-number" id="meritNum" aria-live="polite" aria-atomic="true">0</p>
+        <div class="hero-card">
+          <p class="hero-card-caption" data-i18n="tab.1">功徳</p>
+          <p class="merit-number" id="meritNum" aria-live="polite" aria-atomic="true">128</p>
           <button type="button" class="fish-wrap" id="fishWrap" aria-label="木魚をタップして試す" data-i18n-aria="visual.poke">
             <img src="../assets/woodfish.svg" alt="白いカード上の写実的な木魚" data-i18n-alt="visual.alt" width="480" height="340">
           </button>
+          <div class="widget-live">
+            <div class="widget-pay"><span data-i18n="demo.earned">今日の稼ぎ</span> <b data-pay>￥9,000.00</b></div>
+            <div class="widget-clock"><span data-until data-i18n="demo.left">退勤まで</span><span data-over hidden data-i18n="demo.extra">残業時間</span> <b data-remaining>03:00:00</b></div>
+            <small><span data-i18n="demo.rate">日給の例</span> <span data-daily>￥13,500</span></small>
+          </div>
           <button class="poke" id="meritPoke" type="button" data-i18n="visual.poke">木魚をタップして試す</button>
         </div>
       </section>
@@ -186,13 +191,13 @@
 
           <article class="feature-panel" id="fpanel-2" role="tabpanel" aria-labelledby="ftab-2" tabindex="0">
             <div class="feature-frame shift-frame">
-              <div class="shift-demo" data-shift-demo>
-                <div class="shift-rate"><span data-i18n="demo.rate">日給の例</span> <b data-rate>¥360</b> · 09:00–18:00</div>
+              <div class="shift-demo" data-shift-demo data-currency="JPY" data-wage="13500" data-digits="2">
+                <div class="shift-rate"><span data-i18n="demo.rate">日給の例</span> <b data-rate>￥13,500</b> · 09:00–18:00</div>
                 <div class="shift-summary">
                   <img src="../assets/appearance/lucky-cat.png" width="180" height="170" alt="" loading="lazy">
                   <div>
                     <span data-i18n="demo.earned">今日の稼ぎ</span>
-                    <strong data-earned>¥240.0000</strong>
+                    <strong data-earned>￥9,000.00</strong>
                     <div class="shift-duration"><span data-left data-i18n="demo.left">退勤まで</span><span hidden data-extra data-i18n="demo.extra">残業時間</span><b data-time>03:00:00</b></div>
                   </div>
                 </div>

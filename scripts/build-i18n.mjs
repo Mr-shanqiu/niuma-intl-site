@@ -82,8 +82,8 @@ function jsonLd(lang) {
 function pageScripts(page) {
   if (page === "index") {
     return [
+      '  <script src="../motion.js?v=wood096full" defer></script>',
       '  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>',
-      '  <script src="../motion.js?v=intro096" defer></script>',
     ].join("\n");
   }
   if (page === "download") {
@@ -136,7 +136,7 @@ ${ogAlt}
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(desc)}">
   <meta name="twitter:image" content="${SITE}/og-image.png">
-  <link rel="stylesheet" href="../style.css${page === "index" ? "?v=intro096" : ""}">
+  <link rel="stylesheet" href="../style.css${page === "index" ? "?v=wood096full" : ""}">
 ${pageScripts(page)}
 ${page === "index" ? jsonLd(lang) : ""}
 </head>`;
@@ -158,6 +158,21 @@ ${items}
 
 function localizeBody(body, lang, page) {
   let out = body.replaceAll("-096-LOCALE.png", `-096-${lang}.png`);
+
+  // Render the first frame in the same currency as the running preview.
+  if (page === 'index') {
+    const [currency, wage, digits] = {
+      'zh-Hant': ['TWD', 1800, 3], ja: ['JPY', 13500, 2],
+      ko: ['KRW', 108000, 2], th: ['THB', 900, 3], en: ['USD', 180, 3]
+    }[lang] ?? ['EUR', 180, 3];
+    const rate = new Intl.NumberFormat(lang, { style: 'currency', currency, maximumFractionDigits: 0 }).format(wage);
+    const amount = new Intl.NumberFormat(lang, {
+      style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits
+    }).format(wage * 2 / 3);
+    out = out.replace('data-shift-demo>', `data-shift-demo data-currency="${currency}" data-wage="${wage}" data-digits="${digits}">`)
+      .replace(/(data-(?:daily|rate)>)[^<]*/g, (_, tag) => tag + rate)
+      .replace(/(data-(?:pay|earned)>)[^<]*/g, (_, tag) => tag + amount);
+  }
 
   // 1. Static text for every data-i18n element (leaf text nodes only).
   out = out.replace(/data-i18n="([^"]+)"([^>]*)>([^<]*)</g, (m, key, attrs) => {
