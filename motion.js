@@ -1,10 +1,11 @@
 /* Light enhancement layer.
  *
- * Two independent jobs:
+ * Three independent jobs:
  *  1. The feature showcase tabs. This works with plain DOM APIs, so switching
  *     still works if GSAP fails to load. Without JavaScript at all the panel
  *     CSS keeps every panel visible, so no feature content is lost.
- *  2. The hero entrance. The HTML is visible by default; GSAP only adds a
+ *  2. The woodfish responds to taps independently of the external GSAP script.
+ *  3. The hero entrance. The HTML is visible by default; GSAP only adds a
  *     restrained entrance. If GSAP is missing or errors, nothing is hidden.
  */
 (function () {
@@ -64,24 +65,67 @@
     });
   }
 
-  function initHeroMotion() {
-    var number = document.getElementById("meritNum");
-    var poke = document.getElementById("meritPoke");
-    var current = Number(number?.textContent) || 0;
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function initWoodfish() {
+    const fish = document.getElementById("fishWrap");
+    const number = document.getElementById("meritNum");
+    if (!fish || !number) return;
+    const mallet = fish.querySelector(".fish-mallet");
+    const plus = fish.querySelector(".fish-plus");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let preview, swing, flash, pulse;
 
-    function increment() {
-      if (!number) return;
-      current += 1;
-      number.textContent = current;
-      if (window.gsap && !reduce) {
-        window.gsap.fromTo(number, { y: 6, autoAlpha: .4 }, { y: 0, autoAlpha: 1, duration: .28, ease: "power2.out" });
+    function animateStrike() {
+      if (reduced.matches || !mallet?.animate) return;
+      // Finish the current stroke faster, keeping at most one follow-up.
+      // Rewinding on every click could keep the head in mid-air indefinitely.
+      if (swing?.playState === "running") {
+        swing.playbackRate = 1.6;
+        swing.onfinish = animateStrike;
+        return;
       }
+      flash?.cancel();
+      pulse?.cancel();
+      swing = mallet.animate([
+        { transform: "rotate(0deg)", easing: "ease-in" },
+        { transform: "rotate(-9.8deg)", offset: .30 },
+        { transform: "rotate(-9.8deg)", offset: .41, easing: "ease-out" },
+        { transform: "rotate(2deg)", offset: .8, easing: "ease-in-out" },
+        { transform: "rotate(0deg)" }
+      ], 380);
+      flash = plus.animate([
+        { opacity: 0, transform: "translateY(7px)" },
+        { opacity: 1, offset: .18 },
+        { opacity: 0, transform: "translateY(-24px)" }
+      ], { delay: 90, duration: 490, easing: "ease-out" });
+      pulse = number.animate([{ transform: "translateY(4px)" }, { transform: "none" }],
+        { delay: 100, duration: 220, easing: "ease-out" });
     }
-    if (poke) poke.addEventListener("click", increment);
-    var fish = document.getElementById("fishWrap");
-    if (fish) fish.addEventListener("click", increment);
 
+    function strike() {
+      mallet?.removeEventListener("load", schedulePreview);
+      clearTimeout(preview);
+      number.textContent = String(Number(number.textContent) + 1);
+      animateStrike();
+    }
+
+    // Demonstrate once on first view. An early tap takes over immediately.
+    function schedulePreview() {
+      if (!mallet.naturalWidth || !mallet.animate) return;
+      preview = setTimeout(() => {
+        if (document.hidden || reduced.matches) return;
+        const rect = fish.getBoundingClientRect();
+        if (rect.top >= 0 && rect.bottom <= innerHeight) strike();
+      }, 1400);
+    }
+    if (mallet?.complete) schedulePreview();
+    else mallet?.addEventListener("load", schedulePreview, { once: true });
+    fish.addEventListener("click", strike);
+    document.getElementById("meritPoke")?.addEventListener("click", strike);
+  }
+
+  initWoodfish();
+
+  function initHeroMotion() {
     if (!window.gsap) return;
 
     try {
@@ -92,7 +136,6 @@
         window.gsap.fromTo(".anim",
           { autoAlpha: 0, y: 22 },
           { autoAlpha: 1, y: 0, duration: .7, ease: "power3.out", stagger: .09, clearProps: "transform,opacity,visibility" });
-        window.gsap.to("#fishWrap", { y: -10, duration: 2.4, ease: "sine.inOut", repeat: -1, yoyo: true });
       });
     } catch (error) {
       // Never let a broken motion layer leave the hero hidden.

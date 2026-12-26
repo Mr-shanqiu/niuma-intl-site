@@ -82,7 +82,7 @@ function jsonLd(lang) {
 function pageScripts(page) {
   if (page === "index") {
     return [
-      '  <script src="../motion.js?v=wood096full" defer></script>',
+      '  <script src="../motion.js?v=strike096" defer></script>',
       '  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>',
     ].join("\n");
   }
@@ -136,7 +136,7 @@ ${ogAlt}
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(desc)}">
   <meta name="twitter:image" content="${SITE}/og-image.png">
-  <link rel="stylesheet" href="../style.css${page === "index" ? "?v=wood096full" : ""}">
+  <link rel="stylesheet" href="../style.css${page === "index" ? "?v=strike096" : ""}">
 ${pageScripts(page)}
 ${page === "index" ? jsonLd(lang) : ""}
 </head>`;
