@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Corporate Cattle Merit — un compagnon de bureau discret</title>
-  <meta name="description" content="Un compagnon de bureau discret et entièrement hors ligne. Vos frappes deviennent discrètement du mérite. Entièrement gratuit — le client et tous les packs d’apparence. Windows et macOS.">
+  <meta name="description" content="Le poisson en bois réagit quand vous tapez, cliquez ou faites défiler une page. Un coup d’œil suffit pour voir vos gains estimés et le temps restant avant la fin de la journée. 0.9.6 · Windows 10/11 et macOS · Application en 9 langues">
   <link rel="canonical" href="https://merit.zqscreen.cn/fr/">
   <meta name="theme-color" content="#F7F3EA">
   <link rel="icon" href="../favicon.svg">
@@ -21,7 +21,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Corporate Cattle Merit">
   <meta property="og:title" content="Corporate Cattle Merit — un compagnon de bureau discret">
-  <meta property="og:description" content="Un compagnon de bureau discret et entièrement hors ligne. Vos frappes deviennent discrètement du mérite. Entièrement gratuit — le client et tous les packs d’apparence. Windows et macOS.">
+  <meta property="og:description" content="Le poisson en bois réagit quand vous tapez, cliquez ou faites défiler une page. Un coup d’œil suffit pour voir vos gains estimés et le temps restant avant la fin de la journée. 0.9.6 · Windows 10/11 et macOS · Application en 9 langues">
   <meta property="og:url" content="https://merit.zqscreen.cn/fr/">
   <meta property="og:image" content="https://merit.zqscreen.cn/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -37,11 +37,11 @@
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Corporate Cattle Merit — un compagnon de bureau discret">
-  <meta name="twitter:description" content="Un compagnon de bureau discret et entièrement hors ligne. Vos frappes deviennent discrètement du mérite. Entièrement gratuit — le client et tous les packs d’apparence. Windows et macOS.">
+  <meta name="twitter:description" content="Le poisson en bois réagit quand vous tapez, cliquez ou faites défiler une page. Un coup d’œil suffit pour voir vos gains estimés et le temps restant avant la fin de la journée. 0.9.6 · Windows 10/11 et macOS · Application en 9 langues">
   <meta name="twitter:image" content="https://merit.zqscreen.cn/og-image.png">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=intro096">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="../motion.js" defer></script>
+  <script src="../motion.js?v=intro096" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,12 +51,14 @@
     "賽博社畜功德",
     "サイバー社畜功徳"
   ],
-  "description": "Un compagnon de bureau discret et entièrement hors ligne. Vos frappes deviennent discrètement du mérite. Entièrement gratuit — le client et tous les packs d’apparence. Windows et macOS.",
+  "description": "Le poisson en bois réagit quand vous tapez, cliquez ou faites défiler une page. Un coup d’œil suffit pour voir vos gains estimés et le temps restant avant la fin de la journée. 0.9.6 · Windows 10/11 et macOS · Application en 9 langues",
   "url": "https://merit.zqscreen.cn/fr/",
   "image": "https://merit.zqscreen.cn/og-image.png",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Windows 10, Windows 11, macOS",
+  "softwareVersion": "0.9.6",
   "inLanguage": [
+    "zh-Hans",
     "en",
     "zh-Hant",
     "ja",
@@ -117,23 +119,23 @@
         <div class="hero-copy">
           <p class="hero-badge anim" data-i18n="hero.badge">Entièrement gratuit · Windows et macOS</p>
           <h1 id="hero-title" class="anim" data-i18n="hero.h1">Vos frappes deviennent discrètement du mérite.</h1>
-          <p class="hero-lead anim" data-i18n="hero.lead">Un compagnon calme et silencieux pour votre bureau. Chaque frappe et chaque clic ajoutent un peu de mérite — sans compte, sans Internet, rien de suivi à part un nombre.</p>
+          <p class="hero-lead anim" data-i18n="hero.lead">Le poisson en bois réagit quand vous tapez, cliquez ou faites défiler une page. Un coup d’œil suffit pour voir vos gains estimés et le temps restant avant la fin de la journée.</p>
           <div class="cta-row anim">
             <a class="button button-primary" href="download.html" data-i18n="hero.cta1">Télécharger gratuitement</a>
             <a class="text-link" href="https://x.com/Shanqiuwong" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta2">Suivre @Shanqiuwong</a>
           </div>
           <div class="hero-meta anim">
-            <p data-i18n="hero.meta">Windows 10/11 et macOS · Poisson en bois de base inclus · Sans compte</p>
+            <p data-i18n="hero.meta">0.9.6 · Windows 10/11 et macOS · Application en 9 langues</p>
             <p data-i18n="hero.privacy">Fonctionne en local. Compte les actions, ne lit jamais votre contenu.</p>
           </div>
         </div>
 
         <div class="hero-card anim">
           <p class="hero-card-caption" data-i18n="visual.caption">Un petit rituel pour la journée de travail.</p>
-          <p class="merit-number" id="meritNum" aria-hidden="true">0</p>
-          <div class="fish-wrap" id="fishWrap">
+          <p class="merit-number" id="meritNum" aria-live="polite" aria-atomic="true">0</p>
+          <button type="button" class="fish-wrap" id="fishWrap" aria-label="Touchez le poisson en bois pour essayer" data-i18n-aria="visual.poke">
             <img src="../assets/woodfish.svg" alt="Un poisson en bois rendu sur une carte blanche douce" data-i18n-alt="visual.alt" width="480" height="340">
-          </div>
+          </button>
           <button class="poke" id="meritPoke" type="button" data-i18n="visual.poke">Touchez le poisson en bois pour essayer</button>
         </div>
       </section>
@@ -158,11 +160,12 @@
       <div class="feature-showcase" data-feature-showcase>
         <div class="feature-nav">
           <div class="feature-tabs" role="tablist" aria-label="Vitrine des fonctionnalités" data-i18n-aria="aria.featureTabs">
-            <button type="button" role="tab" id="ftab-1" aria-controls="fpanel-1" aria-selected="true" data-i18n="tab.1">Compteur de mérite</button>
-            <button type="button" role="tab" id="ftab-2" aria-controls="fpanel-2" aria-selected="false" tabindex="-1" data-i18n="tab.2">Progression du travail</button>
-            <button type="button" role="tab" id="ftab-3" aria-controls="fpanel-3" aria-selected="false" tabindex="-1" data-i18n="tab.3">Calendrier de mérite</button>
-            <button type="button" role="tab" id="ftab-4" aria-controls="fpanel-4" aria-selected="false" tabindex="-1" data-i18n="tab.4">Œuf de Pâques caché</button>
-            <button type="button" role="tab" id="ftab-5" aria-controls="fpanel-5" aria-selected="false" tabindex="-1" data-i18n="tab.5">Comptage furtif</button>
+            <button type="button" role="tab" id="ftab-1" aria-controls="fpanel-1" aria-selected="true" data-i18n="tab.1">Compteur</button>
+            <button type="button" role="tab" id="ftab-2" aria-controls="fpanel-2" aria-selected="false" tabindex="-1" data-i18n="tab.2">Journée</button>
+            <button type="button" role="tab" id="ftab-3" aria-controls="fpanel-3" aria-selected="false" tabindex="-1" data-i18n="tab.3">Calendrier</button>
+            <button type="button" role="tab" id="ftab-6" aria-controls="fpanel-6" aria-selected="false" tabindex="-1" data-i18n="tab.6">Niveaux</button>
+            <button type="button" role="tab" id="ftab-4" aria-controls="fpanel-4" aria-selected="false" tabindex="-1" data-i18n="tab.4">Messages</button>
+            <button type="button" role="tab" id="ftab-5" aria-controls="fpanel-5" aria-selected="false" tabindex="-1" data-i18n="tab.5">Masquer</button>
           </div>
           <div class="feature-arrows">
             <button type="button" class="feature-arrow" data-feature-dir="prev" aria-label="Fonctionnalité précédente" data-i18n-aria="aria.featurePrev"><span aria-hidden="true">‹</span></button>
@@ -177,30 +180,50 @@
             </div>
             <div class="feature-text">
               <h3 data-i18n="ft1.t">Chaque frappe et chaque clic comptent</h3>
-              <p data-i18n="ft1.d">Il compte les frappes, les clics et les défilements, et le poisson en bois réagit. Il n'enregistre jamais ce que vous tapez, la position du curseur, les titres de fenêtres ni le presse-papiers. Le mérite accumulé fait aussi monter votre rang de cultivation — six niveaux, de Pèlerin à Maître.</p>
+              <p data-i18n="ft1.d">Chaque frappe ou clic rapporte du mérite. Un défilement continu compte une seule fois. L’application compte les gestes sans lire ce que vous tapez.</p>
             </div>
           </article>
 
           <article class="feature-panel" id="fpanel-2" role="tabpanel" aria-labelledby="ftab-2" tabindex="0">
-            <div class="feature-frame feature-frame-pair">
-              <figure class="shot-pair">
-                <img src="../assets/offwork-countdown.jpg" alt="Compte à rebours de fin de journée réel du client (interface en chinois)" data-i18n-alt="shot.countdown" width="240" height="346">
-                <img src="../assets/offwork-overtime.jpg" alt="Vue des heures supplémentaires réelle du client (interface en chinois)" data-i18n-alt="shot.overtime" width="240" height="346">
-              </figure>
+            <div class="feature-frame shift-frame">
+              <div class="shift-demo" data-shift-demo>
+                <div class="shift-rate"><span data-i18n="demo.rate">Salaire du jour fictif</span> <b data-rate>¥360</b> · 09:00–18:00</div>
+                <div class="shift-summary">
+                  <img src="../assets/appearance/lucky-cat.png" width="180" height="170" alt="" loading="lazy">
+                  <div>
+                    <span data-i18n="demo.earned">Gains du jour</span>
+                    <strong data-earned>¥240.0000</strong>
+                    <div class="shift-duration"><span data-left data-i18n="demo.left">Temps restant</span><span hidden data-extra data-i18n="demo.extra">Temps en plus</span><b data-time>03:00:00</b></div>
+                  </div>
+                </div>
+                <label class="shift-rail" for="shift-clock"><span data-i18n="demo.try">Avancez dans la journée</span> <b data-clock>15:00</b></label>
+                <input type="range" id="shift-clock" min="0" max="600" value="360" step="5">
+                <div class="shift-hours" aria-hidden="true"><span>09:00</span><span>14:00</span><span>19:00</span></div>
+              </div>
             </div>
             <div class="feature-text">
-              <h3 data-i18n="ft2.t">Fin de journée : voyez la progression du jour</h3>
-              <p data-i18n="ft2.d">Définissez votre heure de fin pour une barre de progression, un compte à rebours en direct et les heures supplémentaires du jour — basculez vers le gain du jour en un clin d'œil.</p>
+              <h3 data-i18n="ft2.t">Combien avez-vous gagné aujourd’hui ?</h3>
+              <p data-i18n="ft2.d">Faites un clic droit pour régler vos horaires. Ajoutez un salaire journalier pour estimer vos gains ou gardez seulement le compte à rebours. À l’heure prévue, le montant se fige et le décompte des heures supplémentaires commence.</p>
             </div>
           </article>
 
           <article class="feature-panel" id="fpanel-3" role="tabpanel" aria-labelledby="ftab-3" tabindex="0">
             <div class="feature-frame feature-frame-calendar">
-              <img src="../assets/calendar-095.png" alt="Calendrier réel du client (interface en chinois)" data-i18n-alt="shot.calendar" width="1440" height="1448">
+              <a class="native-screen" href="../assets/calendar-096-fr.png" target="_blank" rel="noopener"><img src="../assets/calendar-096-fr.png" alt="Exemple de calendrier avec mérite quotidien et heures supplémentaires" data-i18n-alt="shot.calendar" width="760" height="724" loading="lazy"></a>
             </div>
             <div class="feature-text">
               <h3 data-i18n="ft3.t">Ce mois-ci, le mérite s'accumule</h3>
-              <p data-i18n="ft3.d">Ouvrez le calendrier pour voir le mérite collecté chaque jour et revoir votre historique d'heures supplémentaires.</p>
+              <p data-i18n="ft3.d">Choisissez une date pour voir le mérite du jour et le temps écoulé après l’heure de fin prévue. L’application ne sait pas quand vous quittez votre bureau.</p>
+            </div>
+          </article>
+
+          <article class="feature-panel" id="fpanel-6" role="tabpanel" aria-labelledby="ftab-6" tabindex="0">
+            <div class="feature-frame feature-frame-calendar">
+              <a class="native-screen" href="../assets/level-096-fr.png" target="_blank" rel="noopener"><img src="../assets/level-096-fr.png" alt="Niveaux · À quand le prochain niveau ?" data-i18n-alt="shot.level" width="612" height="430" loading="lazy"></a>
+            </div>
+            <div class="feature-text">
+              <h3 data-i18n="ft6.t">À quand le prochain niveau ?</h3>
+              <p data-i18n="ft6.d">Vos points restent acquis quand vous changez de personnage. Le premier palier est à 5 000. Un clic droit affiche les six niveaux et le chemin restant.</p>
             </div>
           </article>
 
@@ -220,7 +243,7 @@
             </div>
             <div class="feature-text">
               <h3 data-i18n="ft5.t">Besoin de concentration ? Qu'il s'efface</h3>
-              <p data-i18n="ft5.d">Masquez le personnage et le comptage continue ; il s'efface automatiquement lorsqu'une application est agrandie ou en plein écran, puis revient.</p>
+              <p data-i18n="ft5.d">Réglez la taille de 60 à 180 %. Masquez le personnage vous-même ou automatiquement quand une fenêtre est agrandie ou en plein écran. Le compteur continue.</p>
             </div>
           </article>
         </div>
@@ -306,42 +329,7 @@
           <h2 id="pricing-title" data-i18n="free.title">Entièrement gratuit</h2>
           <p data-i18n="free.sub">Le client et tous les packs d’apparence sont gratuits — sans compte, paiement ni abonnement.</p>
         </div>
-        <div class="pricing-grid">
-          <article class="price-item">
-            <p class="price-kicker" data-i18n="free.p1k">L’application</p>
-            <h3 data-i18n="free.p1t">Client 9.6</h3>
-            <p class="price" data-i18n="free.price">Gratuit</p>
-            <ul>
-              <li data-i18n="free.p1l1">Toutes les fonctions : calendrier de mérite, progression, courbe de mérite, rang de cultivation, interface multilingue</li>
-              <li data-i18n="free.p1l2">Poisson en bois de base inclus</li>
-              <li data-i18n="free.p1l3">Sans compte, entièrement hors ligne</li>
-            </ul>
-            <a class="button button-primary price-cta" href="download.html" data-i18n="free.download">Téléchargement gratuit</a>
-          </article>
-          <article class="price-item">
-            <p class="price-kicker" data-i18n="free.p2k">Looks en plus</p>
-            <h3 data-i18n="free.p2t">Apparences</h3>
-            <p class="price" data-i18n="free.price">Gratuit</p>
-            <ul>
-              <li data-i18n="free.p2l1">Tous les packs d’apparence officiels sont gratuits</li>
-              <li data-i18n="free.p2l2">Importez-en autant que vous voulez</li>
-              <li data-i18n="free.p2l3">Conservez et réimportez hors ligne à tout moment</li>
-            </ul>
-            <a class="button button-secondary price-cta" href="download.html" data-i18n="free.download">Téléchargement gratuit</a>
-          </article>
-          <article class="price-item price-item-accent price-item-featured">
-            <span class="price-badge" data-i18n="free.badge">Tout</span>
-            <p class="price-kicker" data-i18n="free.p3k">Pack complet</p>
-            <h3 data-i18n="free.p3t">Toutes les apparences</h3>
-            <p class="price" data-i18n="free.price">Gratuit</p>
-            <ul>
-              <li data-i18n="free.p3l1">Client 9.6 + poisson en bois de base</li>
-              <li data-i18n="free.p3l2">Toutes les apparences actuelles</li>
-              <li data-i18n="free.p3l3">Toutes les futures apparences incluses</li>
-            </ul>
-            <a class="button button-primary price-cta" href="download.html" data-i18n="free.download">Téléchargement gratuit</a>
-          </article>
-        </div>
+        <a class="button button-primary" href="download.html" data-i18n="free.download">Téléchargement gratuit</a>
         <p class="delivery-note" data-i18n="free.note">Tout est gratuit. Suivez @Shanqiuwong pour les mises à jour et les nouveaux packs.</p>
       </div>
     </section>
@@ -351,12 +339,12 @@
         <h2 id="faq-title" data-i18n="faq.title">Questions fréquentes</h2>
       </div>
       <div class="faq-list">
-        <details open><summary data-i18n="q1.t">Qu’est-ce qui est gratuit ?</summary><p data-i18n="q1.d">Tout : le client 9.6, le poisson en bois de base et tous les packs d’apparence actuels et futurs. Sans compte ni paiement.</p></details>
-        <details><summary data-i18n="q2.t">Faut-il payer ou activer ?</summary><p data-i18n="q2.d">Non. L’application est entièrement gratuite et fonctionne hors ligne.</p></details>
-        <details><summary data-i18n="q3.t">Comment télécharger ?</summary><p data-i18n="q3.d">Ouvrez la page de téléchargement et choisissez Windows ou macOS. Sans e-mail ni achat.</p></details>
+        <details open><summary data-i18n="q1.t">Qu’est-ce qui est gratuit ?</summary><p data-i18n="q1.d">Gratuit pour tous : le client 0.9.6, le poisson en bois de base et tous les packs d’apparence.</p></details>
+        <details><summary data-i18n="q2.t">Comment désactiver le minuteur ?</summary><p data-i18n="q2.d">Faites un clic droit sur le personnage et ouvrez les réglages de la journée. Sous Windows, décochez les gains et le compte à rebours. Sur Mac, désactivez le suivi de la journée. Enregistrez. Le mérite continue de s’accumuler.</p></details>
+        <details><summary data-i18n="q3.t">Comment télécharger ?</summary><p data-i18n="q3.d">Sur la page de téléchargement, cliquez sur le bouton pour suivre @Shanqiuwong sur X. Revenez sur la page et choisissez Windows ou macOS.</p></details>
         <details><summary data-i18n="q4.t">Lit-il ce que je tape ?</summary><p data-i18n="q4.d">Non. Il compte seulement qu'une frappe ou un clic a eu lieu. Le contenu, la position du curseur, les titres de fenêtres et le presse-papiers ne sont jamais lus ni stockés.</p></details>
         <details><summary data-i18n="q5.t">Faut-il un compte ou Internet ?</summary><p data-i18n="q5.d">Non. Il fonctionne entièrement hors ligne, sans connexion, activation ni télémétrie. Tous les comptages et réglages restent sur votre ordinateur.</p></details>
-        <details><summary data-i18n="q6.t">Puis-je obtenir un remboursement ?</summary><p data-i18n="q6.d">Il s'agit de contenu numérique livré instantanément ; nous ne remboursons pas un changement d'avis. Si un téléchargement ou une importation échoue, ou si vous avez été débité deux fois, contactez-nous sous 30 jours et nous corrigerons ou rembourserons.</p></details>
+        <details><summary data-i18n="q6.t">Comment changer la langue ?</summary><p data-i18n="q6.d">Faites un clic droit sur le personnage, ouvrez « À propos », choisissez l’une des neuf langues puis relancez l’application.</p></details>
         <details><summary data-i18n="q7.t">Quels systèmes sont pris en charge ?</summary><p data-i18n="q7.d">Windows 10/11 et macOS (Apple Silicon et Intel).</p></details>
       </div>
     </section>

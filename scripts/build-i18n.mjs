@@ -70,7 +70,8 @@ function jsonLd(lang) {
     image: `${SITE}/og-image.png`,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Windows 10, Windows 11, macOS",
-    inLanguage: LANGS,
+    softwareVersion: "0.9.6",
+    inLanguage: ["zh-Hans", ...LANGS],
     offers: [
       { "@type": "Offer", name: "Corporate Cattle Merit", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock", url: `${urlFor(lang, "index")}#pricing` },
     ],
@@ -82,12 +83,12 @@ function pageScripts(page) {
   if (page === "index") {
     return [
       '  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>',
-      '  <script src="../motion.js" defer></script>',
+      '  <script src="../motion.js?v=intro096" defer></script>',
     ].join("\n");
   }
   if (page === "download") {
     return [
-      '  <script src="../dict.js?v=pack1225"></script>',
+      '  <script src="../dict.js?v=intro096"></script>',
       '  <script src="../download.js?v=9067w24"></script>',
     ].join("\n");
   }
@@ -135,7 +136,7 @@ ${ogAlt}
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(desc)}">
   <meta name="twitter:image" content="${SITE}/og-image.png">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css${page === "index" ? "?v=intro096" : ""}">
 ${pageScripts(page)}
 ${page === "index" ? jsonLd(lang) : ""}
 </head>`;
@@ -156,7 +157,7 @@ ${items}
 }
 
 function localizeBody(body, lang, page) {
-  let out = body;
+  let out = body.replaceAll("-096-LOCALE.png", `-096-${lang}.png`);
 
   // 1. Static text for every data-i18n element (leaf text nodes only).
   out = out.replace(/data-i18n="([^"]+)"([^>]*)>([^<]*)</g, (m, key, attrs) => {
@@ -250,7 +251,7 @@ ${alts}
 }
 for (const page of PAGES) {
   for (const lang of LANGS) {
-    smEntries.push(sitemapUrl(urlFor(lang, page), page));
+    smEntries.push(sitemapUrl(urlFor(lang, page), page, ["index", "download"].includes(page) ? "2026-12-26" : undefined));
   }
 }
 // Note: the root "/" language landing page is intentionally NOT listed here —

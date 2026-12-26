@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Corporate Cattle Merit — a quiet desk companion</title>
-  <meta name="description" content="A quiet, fully offline desktop companion. Your key presses quietly become merit. Completely free — the client and all appearance packs. Windows and macOS.">
+  <meta name="description" content="Corporate Cattle Merit is a free, offline desktop woodfish for Windows and Mac. Count clicks, track estimated daily earnings, view your calendar and climb six levels.">
   <link rel="canonical" href="https://merit.zqscreen.cn/en/">
   <meta name="theme-color" content="#F7F3EA">
   <link rel="icon" href="../favicon.svg">
@@ -21,7 +21,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Corporate Cattle Merit">
   <meta property="og:title" content="Corporate Cattle Merit — a quiet desk companion">
-  <meta property="og:description" content="A quiet, fully offline desktop companion. Your key presses quietly become merit. Completely free — the client and all appearance packs. Windows and macOS.">
+  <meta property="og:description" content="Corporate Cattle Merit is a free, offline desktop woodfish for Windows and Mac. Count clicks, track estimated daily earnings, view your calendar and climb six levels.">
   <meta property="og:url" content="https://merit.zqscreen.cn/en/">
   <meta property="og:image" content="https://merit.zqscreen.cn/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -37,11 +37,11 @@
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Corporate Cattle Merit — a quiet desk companion">
-  <meta name="twitter:description" content="A quiet, fully offline desktop companion. Your key presses quietly become merit. Completely free — the client and all appearance packs. Windows and macOS.">
+  <meta name="twitter:description" content="Corporate Cattle Merit is a free, offline desktop woodfish for Windows and Mac. Count clicks, track estimated daily earnings, view your calendar and climb six levels.">
   <meta name="twitter:image" content="https://merit.zqscreen.cn/og-image.png">
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=intro096">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="../motion.js" defer></script>
+  <script src="../motion.js?v=intro096" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,12 +51,14 @@
     "賽博社畜功德",
     "サイバー社畜功徳"
   ],
-  "description": "A quiet, fully offline desktop companion. Your key presses quietly become merit. Completely free — the client and all appearance packs. Windows and macOS.",
+  "description": "Corporate Cattle Merit is a free, offline desktop woodfish for Windows and Mac. Count clicks, track estimated daily earnings, view your calendar and climb six levels.",
   "url": "https://merit.zqscreen.cn/en/",
   "image": "https://merit.zqscreen.cn/og-image.png",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Windows 10, Windows 11, macOS",
+  "softwareVersion": "0.9.6",
   "inLanguage": [
+    "zh-Hans",
     "en",
     "zh-Hant",
     "ja",
@@ -117,23 +119,23 @@
         <div class="hero-copy">
           <p class="hero-badge anim" data-i18n="hero.badge">Completely free · Windows &amp; macOS</p>
           <h1 id="hero-title" class="anim" data-i18n="hero.h1">Your typing quietly becomes merit.</h1>
-          <p class="hero-lead anim" data-i18n="hero.lead">A calm, silent companion for your desktop. Every keystroke and click adds a little merit — no account, no internet, nothing tracked but a number.</p>
+          <p class="hero-lead anim" data-i18n="hero.lead">Type, click or scroll and your woodfish taps along. Check your estimated earnings and see how long you have left until you can call it a day.</p>
           <div class="cta-row anim">
             <a class="button button-primary" href="download.html" data-i18n="hero.cta1">Download free</a>
             <a class="text-link" href="https://x.com/Shanqiuwong" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta2">Follow @Shanqiuwong</a>
           </div>
           <div class="hero-meta anim">
-            <p data-i18n="hero.meta">Windows 10/11 &amp; macOS · Base woodfish included · No account</p>
+            <p data-i18n="hero.meta">0.9.6 · Windows 10/11 &amp; macOS · 9 app languages</p>
             <p data-i18n="hero.privacy">Runs locally. Counts actions, never reads your content.</p>
           </div>
         </div>
 
         <div class="hero-card anim">
           <p class="hero-card-caption" data-i18n="visual.caption">A small ritual for the working day.</p>
-          <p class="merit-number" id="meritNum" aria-hidden="true">0</p>
-          <div class="fish-wrap" id="fishWrap">
+          <p class="merit-number" id="meritNum" aria-live="polite" aria-atomic="true">0</p>
+          <button type="button" class="fish-wrap" id="fishWrap" aria-label="Tap the woodfish to try it" data-i18n-aria="visual.poke">
             <img src="../assets/woodfish.svg" alt="A rendered wooden fish on a soft white card" data-i18n-alt="visual.alt" width="480" height="340">
-          </div>
+          </button>
           <button class="poke" id="meritPoke" type="button" data-i18n="visual.poke">Tap the woodfish to try it</button>
         </div>
       </section>
@@ -158,11 +160,12 @@
       <div class="feature-showcase" data-feature-showcase>
         <div class="feature-nav">
           <div class="feature-tabs" role="tablist" aria-label="Feature showcase" data-i18n-aria="aria.featureTabs">
-            <button type="button" role="tab" id="ftab-1" aria-controls="fpanel-1" aria-selected="true" data-i18n="tab.1">Merit count</button>
+            <button type="button" role="tab" id="ftab-1" aria-controls="fpanel-1" aria-selected="true" data-i18n="tab.1">Count</button>
             <button type="button" role="tab" id="ftab-2" aria-controls="fpanel-2" aria-selected="false" tabindex="-1" data-i18n="tab.2">Work progress</button>
-            <button type="button" role="tab" id="ftab-3" aria-controls="fpanel-3" aria-selected="false" tabindex="-1" data-i18n="tab.3">Merit calendar</button>
-            <button type="button" role="tab" id="ftab-4" aria-controls="fpanel-4" aria-selected="false" tabindex="-1" data-i18n="tab.4">Hidden easter egg</button>
-            <button type="button" role="tab" id="ftab-5" aria-controls="fpanel-5" aria-selected="false" tabindex="-1" data-i18n="tab.5">Stealth counting</button>
+            <button type="button" role="tab" id="ftab-3" aria-controls="fpanel-3" aria-selected="false" tabindex="-1" data-i18n="tab.3">Calendar</button>
+            <button type="button" role="tab" id="ftab-6" aria-controls="fpanel-6" aria-selected="false" tabindex="-1" data-i18n="tab.6">Levels</button>
+            <button type="button" role="tab" id="ftab-4" aria-controls="fpanel-4" aria-selected="false" tabindex="-1" data-i18n="tab.4">Messages</button>
+            <button type="button" role="tab" id="ftab-5" aria-controls="fpanel-5" aria-selected="false" tabindex="-1" data-i18n="tab.5">Hide &amp; count</button>
           </div>
           <div class="feature-arrows">
             <button type="button" class="feature-arrow" data-feature-dir="prev" aria-label="Previous feature" data-i18n-aria="aria.featurePrev"><span aria-hidden="true">‹</span></button>
@@ -177,30 +180,50 @@
             </div>
             <div class="feature-text">
               <h3 data-i18n="ft1.t">Every keystroke and click adds up</h3>
-              <p data-i18n="ft1.d">It counts key presses, clicks and scrolls, and the woodfish reacts. It never records what you type, your cursor position, window titles or clipboard. The merit you gather also raises your cultivation rank — six levels, from Pilgrim to Grandmaster.</p>
+              <p data-i18n="ft1.d">Each keystroke or click adds merit. One continuous scroll counts once. The app counts actions without reading what you type.</p>
             </div>
           </article>
 
           <article class="feature-panel" id="fpanel-2" role="tabpanel" aria-labelledby="ftab-2" tabindex="0">
-            <div class="feature-frame feature-frame-pair">
-              <figure class="shot-pair">
-                <img src="../assets/offwork-countdown.jpg" alt="Real client off-work countdown (Chinese UI shown)" data-i18n-alt="shot.countdown" width="240" height="346">
-                <img src="../assets/offwork-overtime.jpg" alt="Real client overtime view (Chinese UI shown)" data-i18n-alt="shot.overtime" width="240" height="346">
-              </figure>
+            <div class="feature-frame shift-frame">
+              <div class="shift-demo" data-shift-demo>
+                <div class="shift-rate"><span data-i18n="demo.rate">Sample daily pay</span> <b data-rate>¥360</b> · 09:00–18:00</div>
+                <div class="shift-summary">
+                  <img src="../assets/appearance/lucky-cat.png" width="180" height="170" alt="" loading="lazy">
+                  <div>
+                    <span data-i18n="demo.earned">Earned today</span>
+                    <strong data-earned>¥240.0000</strong>
+                    <div class="shift-duration"><span data-left data-i18n="demo.left">Time left</span><span hidden data-extra data-i18n="demo.extra">Overtime</span><b data-time>03:00:00</b></div>
+                  </div>
+                </div>
+                <label class="shift-rail" for="shift-clock"><span data-i18n="demo.try">Slide to fast-forward</span> <b data-clock>15:00</b></label>
+                <input type="range" id="shift-clock" min="0" max="600" value="360" step="5">
+                <div class="shift-hours" aria-hidden="true"><span>09:00</span><span>14:00</span><span>19:00</span></div>
+              </div>
             </div>
             <div class="feature-text">
-              <h3 data-i18n="ft2.t">Clock out, and see the day's progress</h3>
-              <p data-i18n="ft2.d">Set your finish time for a progress bar, a live countdown and today's overtime — switch to today's earnings at a glance.</p>
+              <h3 data-i18n="ft2.t">What’s a working day worth?</h3>
+              <p data-i18n="ft2.d">Right-click to set your work hours. Add daily pay for a live estimate, or just show the countdown. When work ends, pay stops growing and overtime starts.</p>
             </div>
           </article>
 
           <article class="feature-panel" id="fpanel-3" role="tabpanel" aria-labelledby="ftab-3" tabindex="0">
             <div class="feature-frame feature-frame-calendar">
-              <img src="../assets/calendar-095.png" alt="Real client calendar view (Chinese UI shown)" data-i18n-alt="shot.calendar" width="1440" height="1448">
+              <a class="native-screen" href="../assets/calendar-096-en.png" target="_blank" rel="noopener"><img src="../assets/calendar-096-en.png" alt="Sample merit calendar with daily totals and overtime" data-i18n-alt="shot.calendar" width="760" height="724" loading="lazy"></a>
             </div>
             <div class="feature-text">
               <h3 data-i18n="ft3.t">This month, the merit adds up</h3>
-              <p data-i18n="ft3.d">Open the calendar to see how much merit each day collected and revisit your overtime history.</p>
+              <p data-i18n="ft3.d">Pick a date to see your merit and a snapshot of time past your scheduled finish. It can’t tell when you left your desk.</p>
+            </div>
+          </article>
+
+          <article class="feature-panel" id="fpanel-6" role="tabpanel" aria-labelledby="ftab-6" tabindex="0">
+            <div class="feature-frame feature-frame-calendar">
+              <a class="native-screen" href="../assets/level-096-en.png" target="_blank" rel="noopener"><img src="../assets/level-096-en.png" alt="Levels · How close is your next level?" data-i18n-alt="shot.level" width="612" height="430" loading="lazy"></a>
+            </div>
+            <div class="feature-text">
+              <h3 data-i18n="ft6.t">How close is your next level?</h3>
+              <p data-i18n="ft6.d">Your lifetime merit carries across characters. Reach 5,000 to move up one level. Right-click to see all six levels and how far you’ve got to go.</p>
             </div>
           </article>
 
@@ -220,7 +243,7 @@
             </div>
             <div class="feature-text">
               <h3 data-i18n="ft5.t">Focus? Let it step aside</h3>
-              <p data-i18n="ft5.d">Hide the character and counting continues; it steps back automatically when an app is maximised or in full screen, then returns.</p>
+              <p data-i18n="ft5.d">Resize your companion from 60% to 180%. Hide it manually or let it step aside for maximized and full-screen apps. Counting continues either way.</p>
             </div>
           </article>
         </div>
@@ -306,42 +329,7 @@
           <h2 id="pricing-title" data-i18n="free.title">Completely free</h2>
           <p data-i18n="free.sub">The client and every appearance pack are free — no account, no payment, no subscription.</p>
         </div>
-        <div class="pricing-grid">
-          <article class="price-item">
-            <p class="price-kicker" data-i18n="free.p1k">The app</p>
-            <h3 data-i18n="free.p1t">Client 9.6</h3>
-            <p class="price" data-i18n="free.price">Free</p>
-            <ul>
-              <li data-i18n="free.p1l1">All core features: merit calendar, work progress, merit curve, cultivation rank, multilingual UI</li>
-              <li data-i18n="free.p1l2">Base woodfish included</li>
-              <li data-i18n="free.p1l3">No account, runs fully offline</li>
-            </ul>
-            <a class="button button-primary price-cta" href="download.html" data-i18n="free.download">Free download</a>
-          </article>
-          <article class="price-item">
-            <p class="price-kicker" data-i18n="free.p2k">Extra looks</p>
-            <h3 data-i18n="free.p2t">Appearances</h3>
-            <p class="price" data-i18n="free.price">Free</p>
-            <ul>
-              <li data-i18n="free.p2l1">Every official appearance pack is free</li>
-              <li data-i18n="free.p2l2">Import as many as you like</li>
-              <li data-i18n="free.p2l3">Keep and re-import offline anytime</li>
-            </ul>
-            <a class="button button-secondary price-cta" href="download.html" data-i18n="free.download">Free download</a>
-          </article>
-          <article class="price-item price-item-accent price-item-featured">
-            <span class="price-badge" data-i18n="free.badge">Everything</span>
-            <p class="price-kicker" data-i18n="free.p3k">Complete pack</p>
-            <h3 data-i18n="free.p3t">All appearances</h3>
-            <p class="price" data-i18n="free.price">Free</p>
-            <ul>
-              <li data-i18n="free.p3l1">Client 9.6 + base woodfish</li>
-              <li data-i18n="free.p3l2">Every current appearance</li>
-              <li data-i18n="free.p3l3">All future appearances included</li>
-            </ul>
-            <a class="button button-primary price-cta" href="download.html" data-i18n="free.download">Free download</a>
-          </article>
-        </div>
+        <a class="button button-primary" href="download.html" data-i18n="free.download">Free download</a>
         <p class="delivery-note" data-i18n="free.note">Everything is free. Follow @Shanqiuwong for updates and new appearance packs.</p>
       </div>
     </section>
@@ -351,12 +339,12 @@
         <h2 id="faq-title" data-i18n="faq.title">Frequently asked</h2>
       </div>
       <div class="faq-list">
-        <details open><summary data-i18n="q1.t">What is free?</summary><p data-i18n="q1.d">Everything: the 9.6 client, the base woodfish, and all current and future appearance packs. No account or payment.</p></details>
-        <details><summary data-i18n="q2.t">Do I need to pay or activate?</summary><p data-i18n="q2.d">No. The app is completely free and works fully offline.</p></details>
-        <details><summary data-i18n="q3.t">How do I download?</summary><p data-i18n="q3.d">Open the download page and choose Windows or macOS. No email or purchase required.</p></details>
+        <details open><summary data-i18n="q1.t">What is free?</summary><p data-i18n="q1.d">Free for everyone: the 0.9.6 client, the base woodfish, and all appearance packs.</p></details>
+        <details><summary data-i18n="q2.t">How do I turn off the work timer?</summary><p data-i18n="q2.d">Right-click your companion and open Work Progress. On Windows, clear both the earnings and countdown boxes. On Mac, disable work progress. Save to keep counting without the timer.</p></details>
+        <details><summary data-i18n="q3.t">How do I download?</summary><p data-i18n="q3.d">On the download page, click the button to follow @Shanqiuwong on X. Return to the page and choose Windows or macOS.</p></details>
         <details><summary data-i18n="q4.t">Does it read what I type?</summary><p data-i18n="q4.d">No. It only counts that a key press or click happened. Content, cursor position, window titles and clipboard are never read or stored.</p></details>
         <details><summary data-i18n="q5.t">Does it need an account or internet?</summary><p data-i18n="q5.d">No. It runs fully offline, with no login, activation or telemetry. All counts and settings stay on your own computer.</p></details>
-        <details><summary data-i18n="q6.t">Can I get a refund?</summary><p data-i18n="q6.d">This is digital content delivered instantly, so we do not refund a change of mind. If a download or import fails, or you were charged twice, contact us within 30 days and we will fix it or refund you.</p></details>
+        <details><summary data-i18n="q6.t">Can I change the app language?</summary><p data-i18n="q6.d">Right-click the character, open About and choose one of nine interface languages. Restart the app to apply it.</p></details>
         <details><summary data-i18n="q7.t">Which systems are supported?</summary><p data-i18n="q7.d">Windows 10/11 and macOS (Apple Silicon and Intel).</p></details>
       </div>
     </section>

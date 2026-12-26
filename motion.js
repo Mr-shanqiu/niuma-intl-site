@@ -72,13 +72,15 @@
 
     function increment() {
       if (!number) return;
-      current += Math.floor(Math.random() * 3) + 1;
+      current += 1;
       number.textContent = current;
       if (window.gsap && !reduce) {
         window.gsap.fromTo(number, { y: 6, autoAlpha: .4 }, { y: 0, autoAlpha: 1, duration: .28, ease: "power2.out" });
       }
     }
     if (poke) poke.addEventListener("click", increment);
+    var fish = document.getElementById("fishWrap");
+    if (fish) fish.addEventListener("click", increment);
 
     if (!window.gsap) return;
 
@@ -91,8 +93,6 @@
           { autoAlpha: 0, y: 22 },
           { autoAlpha: 1, y: 0, duration: .7, ease: "power3.out", stagger: .09, clearProps: "transform,opacity,visibility" });
         window.gsap.to("#fishWrap", { y: -10, duration: 2.4, ease: "sine.inOut", repeat: -1, yoyo: true });
-        var timer = window.setInterval(increment, 1400);
-        return function () { window.clearInterval(timer); };
       });
     } catch (error) {
       // Never let a broken motion layer leave the hero hidden.
@@ -108,4 +108,42 @@
       initHeroMotion();
     } catch (error) { /* hero stays visible */ }
   });
+})();
+
+// A fixed sample shift. No clock, personal data or persistent settings.
+(() => {
+  const demo = document.querySelector('[data-shift-demo]');
+  if (!demo) return;
+  const slider = demo.querySelector('input');
+  const language = document.documentElement.lang;
+  const [currency, wage, digits] = ({
+    'zh-CN': ['CNY', 360, 4], 'zh-Hant': ['TWD', 1800, 3],
+    ja: ['JPY', 13500, 2], ko: ['KRW', 108000, 2], th: ['THB', 900, 3],
+    en: ['USD', 180, 3], fr: ['EUR', 180, 3], de: ['EUR', 180, 3], es: ['EUR', 180, 3]
+  })[language] || ['USD', 180, 3];
+  const money = new Intl.NumberFormat(language, {
+    style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits
+  });
+  const time = minutes => [Math.floor(minutes / 60), minutes % 60]
+    .map(n => String(n).padStart(2, '0')).join(':');
+  const day = 9 * 60;
+  demo.querySelector('[data-rate]').textContent = new Intl.NumberFormat(language, {
+    style: 'currency', currency, maximumFractionDigits: 0
+  }).format(wage);
+  function update() {
+    const elapsed = slider.valueAsNumber;
+    const clock = time(day + elapsed);
+    const amount = money.format(wage * Math.min(elapsed, day) / day);
+    const duration = time(Math.abs(day - elapsed)) + ':00';
+    demo.querySelector('[data-earned]').textContent = amount;
+    demo.querySelector('[data-clock]').textContent = clock;
+    demo.querySelector('[data-left]').hidden = elapsed > day;
+    demo.querySelector('[data-extra]').hidden = elapsed <= day;
+    demo.querySelector('[data-time]').textContent = duration;
+    demo.style.setProperty('--elapsed', (100 * elapsed / Number(slider.max)) + '%');
+    slider.setAttribute('aria-valuetext', clock + ', ' + amount + ', ' +
+      demo.querySelector(elapsed > day ? '[data-extra]' : '[data-left]').textContent + ' ' + duration);
+  }
+  slider.addEventListener('input', update);
+  update();
 })();
